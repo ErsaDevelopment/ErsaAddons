@@ -1,0 +1,59 @@
+# ErsaRedis configuration
+
+enabled: true
+
+# Name of this server. It is included in every published alert and used for
+# skip-own filtering.
+server-name: "server-1"
+
+# ===== Redis =====
+
+host: "localhost"
+port: 6379
+password: ""
+database: 0
+channel: "ersa:alerts"
+
+# Connection timeouts in milliseconds.
+connection-timeout-ms: 5000
+socket-timeout-ms: 5000
+
+# Delay between subscriber reconnect attempts in milliseconds.
+reconnect-delay-ms: 5000
+
+# Maximum number of alerts queued for publishing while Redis is unavailable.
+publish-queue-size: 512
+
+# ===== Alerts =====
+
+# Command marker to add to punish.*.commands in ErsaAC checks.yml, e.g.
+#   "20:20 [redis]"
+command-marker: "[redis]"
+
+# Do not display alerts published by this same server-name.
+skip-own: true
+
+# Also print received alerts to the server console.
+console: true
+
+# Players with this permission receive cross-server alerts in chat.
+permission: "ersa.redis.alerts"
+
+prefix: "&b&lErsa &7»"
+
+# Available placeholders:
+# %prefix% %server% %player% %uuid% %check% %vl% %verbose%
+# %brand% %version% %sensX% %sensY% %ping% %time%
+# Supports legacy '&' color codes and '&#RRGGBB' hex colors.
+alert-format: "%prefix% &8[&b%server%&8] &f%player% &7failed &b%check% &7(&fx&b%vl%&7) &8- &f%verbose%"
+
+# Command responses. Available placeholders depend on the message:
+# %prefix% %status% %server% %skip_own% %console% %permission% %channel% %usage%
+messages:
+  reload-success: "%prefix% &7Config &areloaded&7. Redis: &b%status%"
+  reload-failed: "%prefix% &cFailed to reload config, see console."
+  status: "%prefix% %status%"
+  status-details: "%prefix% &7server: &b%server% &8| &7skip-own: &b%skip_own% &8| &7console: &b%console% &8| &7permission: &b%permission%"
+  test-disabled: "%prefix% &cRedis alerts are disabled."
+  test-sent: "%prefix% &7Test alert published to channel &b%channel%"
+  usage: "%prefix% &7Usage: &b%usage%"

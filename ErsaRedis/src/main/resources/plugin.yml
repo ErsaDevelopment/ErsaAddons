@@ -1,0 +1,14 @@
+name: ErsaRedis
+version: '${version}'
+main: dev.ersa.redis.Main
+api-version: '1.16'
+load: POSTWORLD
+depend: [ErsaAC]
+description: Cross-server Redis alerts for ErsaAC.
+authors: [OnixNine]
+
+permissions:
+  ersa.commands.redis:
+    default: op
+  ersa.redis.alerts:
+    default: op
