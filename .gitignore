@@ -7,3 +7,7 @@
 /dataSources/
 /dataSources.local.xml
 /.idea/
+/ErsaHistory/.gradle/9.7.0/checksums/sha1-checksums.bin
+/ErsaHistory/.gradle
+/ErsaHistory/.gradle/*
+/ErsaHistory/build/*
